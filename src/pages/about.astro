@@ -1,0 +1,171 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import {
+  aboutCopy,
+  focusAreas,
+  principles,
+  siteConfig,
+  skillGroups,
+} from '../data/portfolio';
+---
+
+<Layout
+  title={`About — ${siteConfig.name}`}
+  description="Learn more about Luca Illica Magrini (LUCAIM08): computer science student, FTC Robotics #25074 programmer, and full-stack builder."
+>
+  <!-- Split Editorial Intro -->
+  <section class="mx-auto max-w-6xl px-4 pt-14 pb-16 sm:px-6 sm:pt-20 sm:pb-24">
+    <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+      <div class="lg:col-span-7" data-reveal="visible">
+        <p class="font-mono text-xs font-medium tracking-wider text-brand uppercase">
+          {aboutCopy.eyebrow}
+        </p>
+        <h1 class="mt-3 font-display text-4xl leading-[1.08] font-semibold tracking-[-0.035em] text-ink sm:text-5xl">
+          {aboutCopy.headline}
+        </h1>
+        <div class="mt-6 space-y-4 text-base leading-relaxed text-ink-secondary sm:text-lg">
+          {aboutCopy.intro.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+        </div>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a
+            href="/contact"
+            class="inline-flex h-11 items-center justify-center rounded-full bg-btn px-6 text-sm font-medium text-btn-ink transition-opacity hover:opacity-90"
+          >
+            Get in touch
+          </a>
+          <a
+            href={siteConfig.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-line bg-card px-6 text-sm font-medium text-ink transition-colors hover:border-line-strong"
+          >
+            <span>GitHub</span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+          <a
+            href={siteConfig.linkedinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-line bg-card px-6 text-sm font-medium text-ink transition-colors hover:border-line-strong"
+          >
+            <span>LinkedIn</span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5" data-reveal="visible">
+        <div class="bento-card overflow-hidden rounded-[2rem] bg-elevated">
+          <img
+            src={siteConfig.images.aboutHardware}
+            alt="Minimalist flat-lay of a matte-black microcontroller board, precision screwdriver, notebook, and aluminum pen"
+            fetchpriority="high"
+            class="aspect-[3/4] w-full object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Background & Focus -->
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+    <div data-reveal>
+      <p class="font-mono text-xs font-medium tracking-wider text-brand uppercase">
+        Background
+      </p>
+      <h2 class="mt-2 font-display text-3xl font-semibold tracking-[-0.03em] text-ink">
+        What I&rsquo;m focused on.
+      </h2>
+    </div>
+
+    <div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+      {focusAreas.map((item, idx) => (
+        <div
+          data-reveal
+          style={`--reveal-delay: ${idx * 70}ms;`}
+          class="bento-card rounded-3xl p-7"
+        >
+          <p class="font-mono text-[11px] tracking-wider text-ink-muted uppercase">
+            {item.eyebrow}
+          </p>
+          <h3 class="mt-3 font-display text-xl font-semibold tracking-tight text-ink">
+            {item.title}
+          </h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-ink-secondary">
+            {item.description}
+          </p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Technical Stack -->
+  <section id="stack" class="mx-auto max-w-6xl scroll-mt-24 px-4 py-12 sm:px-6 sm:py-16">
+    <div data-reveal>
+      <p class="font-mono text-xs font-medium tracking-wider text-brand uppercase">
+        Technical Stack
+      </p>
+      <h2 class="mt-2 font-display text-3xl font-semibold tracking-[-0.03em] text-ink">
+        Tools &amp; technologies I work with.
+      </h2>
+    </div>
+
+    <div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
+      {skillGroups.map((group, idx) => (
+        <div
+          data-reveal
+          style={`--reveal-delay: ${idx * 60}ms;`}
+          class="bento-card rounded-3xl p-7"
+        >
+          <h3 class="font-display text-xl font-semibold tracking-tight text-ink">
+            {group.label}
+          </h3>
+          <p class="mt-1.5 text-sm text-ink-secondary">{group.description}</p>
+          <ul class="mt-5 flex flex-wrap gap-2">
+            {group.items.map((item) => (
+              <li class="rounded-full border border-line bg-elevated/75 px-3 py-1 font-mono text-xs text-ink-secondary transition-colors hover:border-line-strong hover:text-ink">
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Principles -->
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+    <div data-reveal>
+      <p class="font-mono text-xs font-medium tracking-wider text-brand uppercase">
+        Principles
+      </p>
+      <h2 class="mt-2 font-display text-3xl font-semibold tracking-[-0.03em] text-ink">
+        How I approach engineering.
+      </h2>
+    </div>
+
+    <div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+      {principles.map((item, idx) => (
+        <div
+          data-reveal
+          style={`--reveal-delay: ${idx * 70}ms;`}
+          class="bento-card rounded-3xl p-7"
+        >
+          <span class="font-mono text-xs font-medium text-brand">{item.number}</span>
+          <h3 class="mt-3 font-display text-lg font-semibold tracking-tight text-ink">
+            {item.title}
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
+            {item.description}
+          </p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <CtaBanner />
+</Layout>

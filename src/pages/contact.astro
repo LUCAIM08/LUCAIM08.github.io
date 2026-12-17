@@ -1,0 +1,230 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { directLinks, projectTypes, siteConfig } from '../data/portfolio';
+---
+
+<Layout
+  title={`Contact — ${siteConfig.name}`}
+  description="Get in touch with Luca Illica Magrini for collaborations, web development, embedded systems, or technical projects."
+>
+  <section class="mx-auto max-w-6xl px-4 pt-14 pb-24 sm:px-6 sm:pt-20">
+    <div class="max-w-2xl" data-reveal="visible">
+      <p class="font-mono text-xs font-medium tracking-wider text-brand uppercase">
+        Contact
+      </p>
+      <h1 class="mt-3 font-display text-4xl font-semibold tracking-[-0.035em] text-ink sm:text-5xl">
+        Let&rsquo;s build something together.
+      </h1>
+      <p class="mt-4 text-base leading-relaxed text-ink-secondary sm:text-lg">
+        Have a project, collaboration, or technical question in mind? Fill out the form below or reach out directly on any of my channels.
+      </p>
+    </div>
+
+    <div class="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <!-- Form card -->
+      <div class="bento-card rounded-[2rem] p-6 sm:p-9 lg:col-span-7" data-reveal="visible">
+        <form
+          id="contact-form"
+          data-endpoint={siteConfig.contactFormEndpoint}
+          data-email={siteConfig.email}
+          class="space-y-5"
+        >
+          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div>
+              <label for="contact-name" class="mb-2 block text-xs font-medium text-ink-secondary">
+                Name
+              </label>
+              <input
+                id="contact-name"
+                name="name"
+                type="text"
+                required
+                autocomplete="name"
+                placeholder="Your name"
+                class="w-full rounded-xl border border-line bg-elevated/60 px-4 py-3 text-sm text-ink placeholder:text-ink-muted/70 transition-colors focus:border-brand focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="contact-email" class="mb-2 block text-xs font-medium text-ink-secondary">
+                Email
+              </label>
+              <input
+                id="contact-email"
+                name="email"
+                type="email"
+                required
+                autocomplete="email"
+                placeholder="you@example.com"
+                class="w-full rounded-xl border border-line bg-elevated/60 px-4 py-3 text-sm text-ink placeholder:text-ink-muted/70 transition-colors focus:border-brand focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="contact-type" class="mb-2 block text-xs font-medium text-ink-secondary">
+              Project Type
+            </label>
+            <select
+              id="contact-type"
+              name="projectType"
+              class="w-full rounded-xl border border-line bg-elevated/60 px-4 py-3 text-sm text-ink transition-colors focus:border-brand focus:outline-none"
+            >
+              {projectTypes.map((type) => (
+                <option value={type}>{type}</option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label for="contact-message" class="mb-2 block text-xs font-medium text-ink-secondary">
+              Message
+            </label>
+            <textarea
+              id="contact-message"
+              name="message"
+              rows="5"
+              required
+              placeholder="Tell me a bit about your idea, timeline, and goals..."
+              class="w-full resize-y rounded-xl border border-line bg-elevated/60 px-4 py-3 text-sm text-ink placeholder:text-ink-muted/70 transition-colors focus:border-brand focus:outline-none"
+            ></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <button
+              type="submit"
+              id="contact-submit"
+              class="inline-flex h-11 items-center justify-center rounded-full bg-btn px-7 text-sm font-medium text-btn-ink transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              Send message
+            </button>
+            <p
+              id="contact-status"
+              role="status"
+              aria-live="polite"
+              class="text-xs text-ink-secondary"
+            ></p>
+          </div>
+        </form>
+      </div>
+
+      <!-- Right sidebar bento -->
+      <div class="flex flex-col gap-6 lg:col-span-5" data-reveal="visible">
+        <div class="bento-card rounded-[2rem] p-6 sm:p-7">
+          <div class="inline-flex items-center gap-2 text-xs font-medium text-ink">
+            <span class="relative flex h-2 w-2" aria-hidden="true">
+              <span class="status-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500"></span>
+              <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+            </span>
+            <span>{siteConfig.availability}</span>
+          </div>
+          <p class="mt-3 text-sm leading-relaxed text-ink-secondary">
+            {siteConfig.availabilityDetail}
+          </p>
+        </div>
+
+        <div class="bento-card flex-1 rounded-[2rem] p-6 sm:p-7">
+          <p class="font-mono text-xs font-medium tracking-wider text-ink-muted uppercase">
+            Direct Channels
+          </p>
+          <ul class="mt-4 divide-y divide-line">
+            {directLinks.map((item) => (
+              <li class="flex items-center justify-between gap-3 py-4 first:pt-2 last:pb-0">
+                <div class="min-w-0">
+                  <p class="font-mono text-[11px] tracking-wider text-ink-muted uppercase">
+                    {item.label}
+                  </p>
+                  {item.href ? (
+                    <a
+                      href={item.href}
+                      target={item.external ? '_blank' : undefined}
+                      rel={item.external ? 'noopener noreferrer' : undefined}
+                      class="mt-0.5 block text-sm font-medium break-all text-ink transition-colors hover:text-brand"
+                    >
+                      {item.display}
+                    </a>
+                  ) : (
+                    <p class="mt-0.5 text-sm font-medium text-ink">{item.display}</p>
+                  )}
+                </div>
+
+                <button
+                  type="button"
+                  data-copy={item.copyValue}
+                  aria-label={`Copy ${item.label}`}
+                  class="shrink-0 rounded-full border border-line bg-elevated/70 px-3 py-1 font-mono text-[11px] text-ink-secondary transition-colors hover:border-line-strong hover:text-ink"
+                >
+                  Copy
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script is:inline>
+  (() => {
+    const initContactForm = () => {
+      const form = document.getElementById('contact-form');
+      const submitBtn = document.getElementById('contact-submit');
+      const statusEl = document.getElementById('contact-status');
+      if (!form || !submitBtn || !statusEl || form.dataset.bound) return;
+
+      form.dataset.bound = 'true';
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const formData = new FormData(form);
+        const name = String(formData.get('name') || '').trim();
+        const email = String(formData.get('email') || '').trim();
+        const projectType = String(formData.get('projectType') || '').trim();
+        const message = String(formData.get('message') || '').trim();
+
+        const endpoint = (form.getAttribute('data-endpoint') || '').trim();
+        const recipient = (form.getAttribute('data-email') || '').trim();
+
+        if (!endpoint) {
+          const subject = encodeURIComponent(`[${projectType}] Message from ${name}`);
+          const body = encodeURIComponent(
+            `Name: ${name}\nEmail: ${email}\nProject Type: ${projectType}\n\n${message}`
+          );
+          window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+          statusEl.textContent = 'Opening your email client...';
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+        statusEl.textContent = '';
+
+        try {
+          const response = await fetch(endpoint, {
+            method: 'POST',
+            headers: { Accept: 'application/json' },
+            body: formData,
+          });
+
+          if (response.ok) {
+            form.reset();
+            statusEl.textContent = 'Message sent. Thanks for reaching out.';
+          } else {
+            statusEl.textContent = 'Something went wrong. Please email me directly.';
+          }
+        } catch {
+          statusEl.textContent = 'Network error. Please email me directly.';
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Send message';
+        }
+      });
+    };
+
+    initContactForm();
+    if (!window.__contactFormBound) {
+      window.__contactFormBound = true;
+      document.addEventListener('astro:page-load', initContactForm);
+    }
+  })();
+</script>

@@ -1,0 +1,43 @@
+---
+import { homeCopy, siteConfig } from '../data/portfolio';
+---
+
+<section class="mx-auto max-w-6xl px-4 pt-8 pb-20 sm:px-6 sm:pb-24">
+  <div
+    data-reveal
+    class="cta-surface relative overflow-hidden rounded-[2rem] px-6 py-14 text-center sm:px-12 sm:py-20"
+  >
+    <div class="mx-auto inline-flex items-center gap-2 rounded-full border border-line bg-elevated/80 px-3.5 py-1.5 text-xs font-medium text-ink-secondary">
+      <span class="relative flex h-2 w-2" aria-hidden="true">
+        <span class="status-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500"></span>
+        <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+      </span>
+      <span>{siteConfig.availability}</span>
+    </div>
+
+    <h2 class="mx-auto mt-6 max-w-2xl font-display text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-5xl">
+      {homeCopy.ctaHeading}
+    </h2>
+
+    <p class="mx-auto mt-4 max-w-xl text-base leading-relaxed text-ink-secondary sm:text-lg">
+      {homeCopy.ctaBody}
+    </p>
+
+    <div class="mt-9 flex flex-wrap items-center justify-center gap-3">
+      <a
+        href="/contact"
+        class="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-btn px-6 text-sm font-medium text-btn-ink transition-opacity hover:opacity-90"
+      >
+        <span>Start a conversation</span>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+      <button
+        type="button"
+        data-copy={siteConfig.email}
+        class="inline-flex h-11 items-center justify-center rounded-full border border-line bg-card px-6 text-sm font-medium text-ink-secondary transition-colors hover:border-line-strong hover:text-ink"
+      >
+        Copy email
+      </button>
+    </div>
+  </div>
+</section>

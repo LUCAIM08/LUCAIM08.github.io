@@ -1,0 +1,32 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { siteConfig } from '../data/portfolio';
+---
+
+<Layout title={`Page not found — ${siteConfig.name}`}>
+  <section class="mx-auto flex max-w-2xl flex-col items-center justify-center px-4 py-32 text-center sm:px-6">
+    <span class="rounded-full bg-brand-soft px-3.5 py-1 font-mono text-xs font-medium text-brand">
+      404
+    </span>
+    <h1 class="mt-6 font-display text-4xl font-semibold tracking-[-0.03em] text-ink sm:text-5xl">
+      Page not found.
+    </h1>
+    <p class="mt-4 text-base text-ink-secondary">
+      The page you&rsquo;re looking for doesn&rsquo;t exist or has moved.
+    </p>
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+      <a
+        href="/"
+        class="inline-flex h-11 items-center justify-center rounded-full bg-btn px-6 text-sm font-medium text-btn-ink transition-opacity hover:opacity-90"
+      >
+        Back home
+      </a>
+      <a
+        href="/work"
+        class="inline-flex h-11 items-center justify-center rounded-full border border-line bg-card px-6 text-sm font-medium text-ink transition-colors hover:border-line-strong"
+      >
+        View work
+      </a>
+    </div>
+  </section>
+</Layout>

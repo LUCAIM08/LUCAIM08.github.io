@@ -1,0 +1,131 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import { projects, siteConfig } from '../../data/portfolio';
+
+const categories = ['All', 'Robotics', 'Web', 'Systems'] as const;
+---
+
+<Layout
+  title={`Work — ${siteConfig.name}`}
+  description="Selected projects by Luca Illica Magrini across FTC robotics, web applications, and system & network tools."
+>
+  <section class="mx-auto max-w-6xl px-4 pt-14 pb-16 sm:px-6 sm:pt-20 sm:pb-24">
+    <div class="max-w-2xl" data-reveal="visible">
+      <p class="font-mono text-xs font-medium tracking-wider text-brand uppercase">
+        Work
+      </p>
+      <h1 class="mt-3 font-display text-4xl font-semibold tracking-[-0.035em] text-ink sm:text-5xl">
+        Selected projects &amp; engineering work.
+      </h1>
+      <p class="mt-4 text-base leading-relaxed text-ink-secondary sm:text-lg">
+        Open any project to explore the approach, key technical highlights, and tools used.
+      </p>
+    </div>
+
+    <!-- Category filter pills -->
+    <div
+      role="tablist"
+      aria-label="Filter projects by category"
+      class="mt-10 inline-flex flex-wrap items-center gap-1.5 rounded-full border border-line bg-card p-1.5"
+      data-reveal="visible"
+    >
+      {categories.map((cat, idx) => (
+        <button
+          type="button"
+          role="tab"
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          data-work-filter={cat}
+          class:list={[
+            'rounded-full px-4 py-1.5 text-sm font-medium transition-colors',
+            idx === 0 ? 'bg-btn text-btn-ink' : 'text-ink-secondary hover:text-ink',
+          ]}
+        >
+          {cat}
+        </button>
+      ))}
+    </div>
+
+    <!-- Projects grid -->
+    <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2" id="work-grid">
+      {projects.map((project, idx) => (
+        <div
+          data-work-item={project.category}
+          class={idx === 0 ? 'md:col-span-2' : ''}
+        >
+          <ProjectCard project={project} featured={idx === 0} delay={idx * 60} />
+        </div>
+      ))}
+    </div>
+
+    <!-- GitHub archive banner -->
+    <div
+      data-reveal
+      class="bento-card mt-10 flex flex-col items-start justify-between gap-4 rounded-3xl p-6 sm:flex-row sm:items-center sm:p-8"
+    >
+      <div>
+        <h2 class="font-display text-lg font-semibold tracking-tight text-ink">
+          Looking for more code?
+        </h2>
+        <p class="mt-1 text-sm text-ink-secondary">
+          Browse smaller experiments, utilities, and public repositories on GitHub.
+        </p>
+      </div>
+      <a
+        href={siteConfig.githubUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-full border border-line bg-elevated/70 px-5 text-sm font-medium text-ink transition-colors hover:border-line-strong hover:bg-elevated"
+      >
+        <span>Visit GitHub</span>
+        <span aria-hidden="true">&#8599;</span>
+      </a>
+    </div>
+  </section>
+
+  <CtaBanner />
+</Layout>
+
+<script is:inline>
+  (() => {
+    const initWorkFilter = () => {
+      const buttons = document.querySelectorAll('[data-work-filter]');
+      const items = document.querySelectorAll('[data-work-item]');
+      if (!buttons.length || !items.length) return;
+
+      buttons.forEach((btn) => {
+        if (btn.dataset.bound) return;
+        btn.dataset.bound = 'true';
+        btn.addEventListener('click', () => {
+          const selected = btn.getAttribute('data-work-filter');
+
+          buttons.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-selected', String(active));
+            b.classList.toggle('bg-btn', active);
+            b.classList.toggle('text-btn-ink', active);
+            b.classList.toggle('text-ink-secondary', !active);
+            b.classList.toggle('hover:text-ink', !active);
+          });
+
+          items.forEach((item) => {
+            const category = item.getAttribute('data-work-item');
+            const show = selected === 'All' || category === selected;
+            item.classList.toggle('hidden', !show);
+            if (show) {
+              const card = item.querySelector('[data-reveal]');
+              if (card) card.setAttribute('data-reveal', 'visible');
+            }
+          });
+        });
+      });
+    };
+
+    initWorkFilter();
+    if (!window.__workFilterBound) {
+      window.__workFilterBound = true;
+      document.addEventListener('astro:page-load', initWorkFilter);
+    }
+  })();
+</script>

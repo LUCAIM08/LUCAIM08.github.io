@@ -1,0 +1,61 @@
+---
+import { navLinks, siteConfig } from '../data/portfolio';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-line">
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div class="flex flex-col justify-between gap-8 md:flex-row md:items-center">
+      <div>
+        <a href="/" class="inline-flex items-center gap-2.5 text-sm font-semibold tracking-tight text-ink">
+          <span class="flex h-6 w-6 items-center justify-center rounded-full bg-btn font-display text-[11px] font-bold text-btn-ink">
+            L
+          </span>
+          <span>{siteConfig.name}</span>
+        </a>
+        <p class="mt-2 text-xs text-ink-muted">
+          {siteConfig.role} &middot; {siteConfig.wordmark}
+        </p>
+      </div>
+
+      <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-6 text-sm text-ink-secondary">
+        {navLinks.map((item) => (
+          <a href={item.href} class="transition-colors hover:text-ink">
+            {item.label}
+          </a>
+        ))}
+      </nav>
+
+      <div class="flex flex-wrap items-center gap-5 text-sm text-ink-secondary">
+        <a
+          href={siteConfig.githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="transition-colors hover:text-ink"
+        >
+          GitHub
+        </a>
+        <a
+          href={siteConfig.linkedinUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="transition-colors hover:text-ink"
+        >
+          LinkedIn
+        </a>
+        <a href={`mailto:${siteConfig.email}`} class="transition-colors hover:text-ink">
+          Email
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-10 flex flex-col items-start justify-between gap-3 border-t border-line pt-6 text-xs text-ink-muted sm:flex-row sm:items-center">
+      <p>&copy; {year} {siteConfig.name}. All rights reserved.</p>
+      <a href="#top" class="inline-flex items-center gap-1 transition-colors hover:text-ink">
+        <span>Back to top</span>
+        <span aria-hidden="true">&uarr;</span>
+      </a>
+    </div>
+  </div>
+</footer>

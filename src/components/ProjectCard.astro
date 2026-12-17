@@ -1,0 +1,101 @@
+---
+import type { Project } from '../data/portfolio';
+
+interface Props {
+  project: Project;
+  featured?: boolean;
+  delay?: number;
+}
+
+const { project, featured = false, delay = 0 } = Astro.props;
+---
+
+<article
+  data-reveal
+  data-project-category={project.category}
+  style={`--reveal-delay: ${delay}ms;`}
+  class:list={[
+    'bento-card bento-card-interactive group overflow-hidden rounded-3xl',
+    featured ? 'grid grid-cols-1 lg:grid-cols-12' : 'flex flex-col',
+  ]}
+>
+  <a
+    href={`/work/${project.slug}`}
+    class:list={[
+      'relative block overflow-hidden bg-elevated',
+      featured ? 'aspect-video lg:col-span-7 lg:aspect-auto lg:min-h-[340px]' : 'aspect-video w-full',
+    ]}
+  >
+    <img
+      src={project.image}
+      alt={project.imageAlt}
+      loading="lazy"
+      decoding="async"
+      class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+    />
+    <div class="pointer-events-none absolute inset-0 ring-1 ring-inset ring-black/10 dark:ring-white/10"></div>
+    <div class="absolute top-4 left-4 flex items-center gap-2">
+      <span class="rounded-full bg-black/55 px-3 py-1 font-mono text-[11px] font-medium text-white backdrop-blur-md">
+        {project.category}
+      </span>
+    </div>
+  </a>
+
+  <div
+    class:list={[
+      'flex flex-1 flex-col justify-between p-6 sm:p-7',
+      featured && 'lg:col-span-5 lg:p-8',
+    ]}
+  >
+    <div>
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <p class="font-mono text-xs text-ink-muted">{project.index} / {project.focus}</p>
+          <h3
+            class:list={[
+              'mt-1.5 font-display font-semibold tracking-tight text-ink',
+              featured ? 'text-2xl sm:text-3xl' : 'text-xl sm:text-2xl',
+            ]}
+          >
+            <a href={`/work/${project.slug}`} class="transition-opacity hover:opacity-80">
+              {project.title}
+            </a>
+          </h3>
+        </div>
+
+        <a
+          href={`/work/${project.slug}`}
+          aria-label={`Read about ${project.title}`}
+          class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line bg-elevated/60 text-ink-secondary transition-all duration-200 group-hover:border-line-strong group-hover:bg-btn group-hover:text-btn-ink"
+        >
+          <svg
+            class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M7 17 17 7" />
+            <path d="M7 7h10v10" />
+          </svg>
+        </a>
+      </div>
+
+      <p class="mt-3 text-sm leading-relaxed text-ink-secondary sm:text-[15px]">
+        {featured ? project.summary : project.tagline}
+      </p>
+    </div>
+
+    <ul class="mt-6 flex flex-wrap gap-2">
+      {project.tags.slice(0, featured ? 4 : 3).map((tag) => (
+        <li class="rounded-full border border-line bg-elevated/70 px-3 py-1 font-mono text-[11px] text-ink-secondary">
+          {tag}
+        </li>
+      ))}
+    </ul>
+  </div>
+</article>
