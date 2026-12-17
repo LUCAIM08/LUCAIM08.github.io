@@ -5,20 +5,19 @@ import CtaBanner from '../components/CtaBanner.astro';
 import { capabilities, homeCopy, projects, siteConfig } from '../data/portfolio';
 
 const coreStack = [
-  'TypeScript',
   'Python',
+  'TypeScript',
   'Java',
   'C++',
   'React',
   'Astro',
-  'Tailwind CSS',
-  'FTC SDK',
-  'ESP32',
-  'Linux',
   'Docker',
+  'Linux',
+  'Scapy',
+  'nftables',
+  'Ollama',
+  'FTC SDK',
 ];
-
-const [leadProject, ...secondaryProjects] = projects;
 ---
 
 <Layout>
@@ -109,15 +108,15 @@ const [leadProject, ...secondaryProjects] = projects;
 
       <!-- Right stacked bento cards -->
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:col-span-5 lg:grid-cols-1">
-        <!-- FTC Robotics spotlight -->
+        <!-- Current focus: Capstone AI Honeypot -->
         <a
-          href="/work/ftc-robotics-25074"
+          href="/work/active-defense-ai-honeypot"
           data-reveal="visible"
           class="bento-card bento-card-interactive group flex flex-col justify-between rounded-[2rem] p-6 sm:p-7"
         >
           <div class="flex items-center justify-between gap-3">
             <span class="inline-flex items-center gap-2 rounded-full bg-brand-soft px-3 py-1 font-mono text-[11px] font-medium text-brand">
-              Current Focus
+              Currently Building
             </span>
             <span class="text-sm text-ink-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-ink">
               &rarr;
@@ -126,10 +125,10 @@ const [leadProject, ...secondaryProjects] = projects;
 
           <div class="mt-6">
             <h2 class="font-display text-xl font-semibold tracking-tight text-ink">
-              FTC Robotics #25074
+              Active-Defense AI Honeypot
             </h2>
             <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
-              Writing autonomous routines, vision pipelines, odometry localization, and PID control in Java for competition matches.
+              Senior capstone: a Raspberry Pi 5 gateway using Scapy, nftables DNAT, Docker, and local Ollama LLMs to trap and analyze intrusions.
             </p>
           </div>
         </a>
@@ -184,11 +183,8 @@ const [leadProject, ...secondaryProjects] = projects;
     </div>
 
     <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
-      <div class="md:col-span-2">
-        <ProjectCard project={leadProject} featured={true} delay={0} />
-      </div>
-      {secondaryProjects.map((project, idx) => (
-        <ProjectCard project={project} delay={(idx + 1) * 70} />
+      {projects.map((project, idx) => (
+        <ProjectCard project={project} delay={idx * 65} />
       ))}
     </div>
   </section>

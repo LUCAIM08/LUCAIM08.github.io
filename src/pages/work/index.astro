@@ -4,7 +4,7 @@ import ProjectCard from '../../components/ProjectCard.astro';
 import CtaBanner from '../../components/CtaBanner.astro';
 import { projects, siteConfig } from '../../data/portfolio';
 
-const categories = ['All', 'Robotics', 'Web', 'Systems'] as const;
+const categories = ['All', 'Security', 'Robotics', 'Web', 'Systems'] as const;
 ---
 
 <Layout
@@ -50,11 +50,8 @@ const categories = ['All', 'Robotics', 'Web', 'Systems'] as const;
     <!-- Projects grid -->
     <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2" id="work-grid">
       {projects.map((project, idx) => (
-        <div
-          data-work-item={project.category}
-          class={idx === 0 ? 'md:col-span-2' : ''}
-        >
-          <ProjectCard project={project} featured={idx === 0} delay={idx * 60} />
+        <div data-work-item={project.category}>
+          <ProjectCard project={project} delay={idx * 60} />
         </div>
       ))}
     </div>

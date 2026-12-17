@@ -6,7 +6,7 @@ Personal multi-page portfolio of **Luca Illica Magrini (`LUCAIM08`)**, built wit
 
 - `/` — Home (hero, bento showcase, featured projects, capabilities, CTA)
 - `/work` — All projects with category filtering
-- `/work/[slug]` — Dedicated project detail pages (`/work/ftc-robotics-25074`, `/work/web-systems`, `/work/system-network-tools`)
+- `/work/[slug]` — Dedicated project detail pages (`/work/active-defense-ai-honeypot`, `/work/ftc-robotics-25074`, `/work/web-systems`, `/work/system-network-tools`)
 - `/about` — Background, current focus, full technical stack, and engineering principles
 - `/contact` — Contact form (with automatic `mailto:` fallback and optional Formspree/Web3Forms support) and one-click copy links
 - `/404` — Custom 404 page (automatically used by GitHub Pages)
@@ -34,6 +34,7 @@ npm run preview
   - Paste a [Formspree](https://formspree.io) or [Web3Forms](https://web3forms.com) endpoint into `contactFormEndpoint` to submit the form directly (leave blank to use the built-in `mailto:` fallback).
 - **Images:** replace any file inside `public/images/` keeping the same filename (or update its path in `src/data/portfolio.ts`):
   - `hero-workspace.jpg`
+  - `project-honeypot.jpg`
   - `project-robotics.jpg`
   - `project-web.jpg`
   - `project-systems.jpg`

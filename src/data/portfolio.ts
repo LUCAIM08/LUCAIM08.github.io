@@ -10,21 +10,35 @@ export interface ProjectHighlight {
   detail: string;
 }
 
+export interface ProjectStep {
+  step: string;
+  title: string;
+  detail: string;
+}
+
+export interface ProjectLayer {
+  component: string;
+  technology: string;
+}
+
 export interface Project {
   slug: string;
   index: string;
   title: string;
   tagline: string;
-  category: 'Robotics' | 'Web' | 'Systems';
+  category: 'Security' | 'Robotics' | 'Web' | 'Systems';
+  status?: 'In Progress';
   role: string;
   focus: string;
   summary: string;
   overview: string[];
   highlights: ProjectHighlight[];
+  pipeline?: ProjectStep[];
+  architecture?: ProjectLayer[];
   tags: string[];
   image: string;
   imageAlt: string;
-  repoUrl: string;
+  repoUrl?: string;
   liveUrl?: string;
 }
 
@@ -135,8 +149,88 @@ export const capabilities: Capability[] = [
 // Replace any image in `public/images/` with your own photo using the same filename.
 export const projects: Project[] = [
   {
-    slug: 'ftc-robotics-25074',
+    slug: 'active-defense-ai-honeypot',
     index: '01',
+    title: 'Active-Defense AI Honeypot',
+    tagline:
+      'Transparent Raspberry Pi 5 gateway that silently redirects attackers into a Docker honeypot powered by a local LLM.',
+    category: 'Security',
+    status: 'In Progress',
+    role: 'Creator & Lead Developer',
+    focus: 'Capstone · Network Defense & AI',
+    summary:
+      'High school senior capstone project implementing active network defense: a Python/Scapy gateway detects suspicious traffic, reroutes it invisibly via nftables DNAT into an isolated Docker shell driven by Ollama (Llama 3.2 / Mistral), and alerts operators in real time.',
+    overview: [
+      'Traditional firewalls drop suspicious connections immediately, revealing little about an intruder’s intent. Built for my high school capstone exam, this project explores active defense using a modular three-node architecture: a perimeter gateway, a central AI and persistence backend, and an operator console.',
+      'Running on a Raspberry Pi 5 (64-bit Lite on NVMe), the gateway monitors Layer 2–4 traffic non-invasively with Python and Scapy. When an IP crosses a behavioral threshold—such as port scanning, SYN floods, or repeated failed logins—kernel-level nftables Destination NAT silently diverts its session into a VLAN-isolated Docker honeypot without resetting the TCP connection.',
+      'Inside the decoy shell, every command is forwarded via REST API to a locally hosted Ollama model (Llama 3.2 or Mistral). The LLM generates plausible OS responses to keep the attacker engaged, computes a live risk score, logs everything to MySQL, and streams concise natural-language summaries to a native Android operator app with one-tap IP blocking.',
+    ],
+    highlights: [
+      {
+        title: 'Invisible DNAT Redirection',
+        detail:
+          'Uses Linux networking, dedicated VLAN/subnet segmentation, and kernel-level nftables DNAT to divert hostile traffic into an isolated Docker sandbox without tipping off the intruder.',
+      },
+      {
+        title: 'Local LLM Decoy & Risk Scoring',
+        detail:
+          'Integrates Ollama (Llama 3.2 / Mistral) over REST APIs to simulate coherent shell outputs offline, score attacker intent in real time, and generate readable incident summaries.',
+      },
+      {
+        title: 'Real-Time Operator App',
+        detail:
+          'Native Android client (Java/Kotlin) and web dashboard connected via WebSockets for instant alerts, live session inspection, AI attack reports, and one-tap firewall blocking.',
+      },
+    ],
+    pipeline: [
+      {
+        step: '01',
+        title: 'Passive Edge Monitoring',
+        detail:
+          'The Raspberry Pi 5 sits as the perimeter gateway. Python + Scapy scripts inspect L2–L4 frames non-invasively so legitimate traffic flows untouched.',
+      },
+      {
+        step: '02',
+        title: 'Anomaly Detection',
+        detail:
+          'Connection rates and behaviors are correlated per source host to flag sequential/distributed port scans, SYN floods, and repeated failed logins.',
+      },
+      {
+        step: '03',
+        title: 'Silent DNAT Rerouting',
+        detail:
+          'Once flagged, kernel-level nftables Destination NAT rules transparently redirect the attacker’s packets to the isolated Docker honeypot with no TCP reset.',
+      },
+      {
+        step: '04',
+        title: 'LLM-Simulated Shell & Scoring',
+        detail:
+          'Commands entered in the decoy terminal are sent via REST API to Ollama, which returns realistic system output, logs every action, and scores session severity.',
+      },
+      {
+        step: '05',
+        title: 'Live Alert & Active Mitigation',
+        detail:
+          'WebSocket alerts deliver the IP, command log, and AI summary to the Android app, letting an operator push an immediate firewall drop rule with one tap.',
+      },
+    ],
+    architecture: [
+      { component: 'Host OS & Storage', technology: 'Raspberry Pi OS 64-bit Lite + NVMe (Pi 5)' },
+      { component: 'Routing & NAT', technology: 'Linux Networking · VLANs · nftables' },
+      { component: 'Packet Inspection', technology: 'Python + Scapy (L2–L4)' },
+      { component: 'Honeypot Sandbox', technology: 'Docker Engine (isolated container)' },
+      { component: 'AI Engine', technology: 'Ollama (Llama 3.2 / Mistral, local)' },
+      { component: 'API & Streaming', technology: 'FastAPI / Flask / Node.js · WebSockets' },
+      { component: 'Persistence', technology: 'MySQL (sessions, commands, alerts)' },
+      { component: 'Operator Interface', technology: 'Android Studio (Java/Kotlin) + Web Dashboard' },
+    ],
+    tags: ['Python', 'Scapy', 'nftables', 'Docker', 'Ollama', 'MySQL', 'WebSockets', 'Android'],
+    image: '/images/project-honeypot.jpg',
+    imageAlt: 'Minimalist matte-black aluminum Raspberry Pi 5 gateway enclosure with braided Ethernet cable',
+  },
+  {
+    slug: 'ftc-robotics-25074',
+    index: '02',
     title: 'FTC Robotics #25074',
     tagline: 'Autonomous control and TeleOp software for FIRST Tech Challenge.',
     category: 'Robotics',
@@ -172,7 +266,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'web-systems',
-    index: '02',
+    index: '03',
     title: 'Web Systems',
     tagline: 'Fast, custom web applications and modern frontend dashboards.',
     category: 'Web',
@@ -208,7 +302,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'system-network-tools',
-    index: '03',
+    index: '04',
     title: 'System & Network Tools',
     tagline: 'Lightweight scripts for automation, diagnostics, and Linux administration.',
     category: 'Systems',
@@ -256,10 +350,16 @@ export const aboutCopy = {
 
 export const focusAreas: FocusItem[] = [
   {
+    eyebrow: 'Capstone · In Progress',
+    title: 'Active-Defense AI Honeypot',
+    description:
+      'Building my senior exam project: a Raspberry Pi 5 gateway with Scapy, nftables DNAT, isolated Docker honeypots, local Ollama LLMs, and an Android operator app.',
+  },
+  {
     eyebrow: 'Education',
     title: 'Computer Science Student',
     description:
-      'Studying computer science and telecommunications while deepening practical skills across software architecture, systems, and security.',
+      'Studying computer science and telecommunications with a strong focus on software architecture, networking, Linux systems, and cybersecurity.',
   },
   {
     eyebrow: 'Competition',
@@ -267,26 +367,20 @@ export const focusAreas: FocusItem[] = [
     description:
       'Developing autonomous routines, TeleOp controls, sensor pipelines, and PID-tuned mechanisms in Java with the FTC SDK.',
   },
-  {
-    eyebrow: 'Independent',
-    title: 'Web & Systems Building',
-    description:
-      'Shipping custom web apps, personal dashboards, and lightweight CLI tools for automation and network diagnostics.',
-  },
 ];
 
 export const skillGroups: SkillGroup[] = [
   {
     id: 'languages',
     label: 'Languages',
-    description: 'Core languages for systems, robotics, and web.',
-    items: ['Python', 'C++', 'C', 'Java', 'JavaScript', 'TypeScript', 'Bash'],
+    description: 'Core languages for systems, robotics, mobile, and web.',
+    items: ['Python', 'C++', 'C', 'Java', 'Kotlin', 'JavaScript', 'TypeScript', 'Bash'],
   },
   {
     id: 'web',
-    label: 'Web & Frameworks',
-    description: 'Modern tools for fast, clean interfaces and APIs.',
-    items: ['React', 'Astro', 'Tailwind CSS', 'Node.js', 'Framer Motion', 'REST APIs'],
+    label: 'Web, APIs & Mobile',
+    description: 'Modern tools for fast interfaces, realtime backends, and apps.',
+    items: ['React', 'Astro', 'Tailwind CSS', 'Node.js', 'FastAPI', 'REST APIs', 'WebSockets', 'Android Studio'],
   },
   {
     id: 'robotics',
@@ -296,9 +390,9 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     id: 'systems',
-    label: 'Systems & Security',
-    description: 'Infrastructure, networking, and developer tooling.',
-    items: ['Linux', 'Networking', 'Git', 'Docker', 'Wireshark', 'Cybersecurity'],
+    label: 'Systems, Security & AI',
+    description: 'Infrastructure, networking, active defense, and local LLMs.',
+    items: ['Linux', 'nftables', 'Scapy', 'Networking', 'Docker', 'MySQL', 'Ollama', 'Wireshark', 'Git', 'Cybersecurity'],
   },
 ];
 
